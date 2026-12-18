@@ -31,7 +31,7 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 
 | Case | Business problem | Proposed solution | Status |
 | --- | --- | --- | --- |
-| INC-001 | A failed warehouse uplink interrupts access to the order management system. | LACP EtherChannel and redundant links | Active/standby selection verified; traffic failover testing pending |
+| INC-001 | A failed warehouse uplink interrupts access to the order management system. | LACP EtherChannel and redundant links | Active/standby selection and traffic distribution demonstrated; traffic failover testing pending |
 | INC-002 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
 | INC-003 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
 | INC-004 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
@@ -126,6 +126,12 @@ Simulate an active link failure and verify that a standby interface takes over w
 #### 7. Business Impact
 
 The intended benefit is to reduce operational disruption caused by individual uplink failures and improve warehouse network availability. The verified active/standby link selection supports this design objective; the actual service continuity and recovery performance will be assessed using the pending traffic tests. Device-level failures require additional resilience beyond link aggregation.
+
+### 8. EtherChannel Load Balancing — Lab 01
+
+Investigated concentrated member-link traffic and demonstrated a more balanced packet distribution across three LACP links by introducing distinct destination MAC addresses while retaining `dst-mac` hashing. The busiest member's observed packet share decreased from 99.80% to 33.66%. The runs used different traffic volumes and destinations; this is a distribution demonstration, not a throughput or failover benchmark.
+
+[Read the complete lab, measured results, troubleshooting steps and five CLI screenshots](cases/INC-001/etherchannel-load-balancing/README.md).
 
 ## Technical coverage
 
