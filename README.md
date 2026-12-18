@@ -37,7 +37,7 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 
 | Case | Business problem | Proposed solution | Status |
 | --- | --- | --- | --- |
-| INC-001 | A failed warehouse uplink interrupts access to the order management system. | LACP EtherChannel and redundant links | Traffic distribution documented; [uplink recovery test in progress](cases/INC-001/uplink-failure-recovery/README.md) |
+| INC-001 | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Traffic distribution documented; [Lab 02 — Uplink Failover Failure (in progress)](cases/INC-001/uplink-failure-recovery/README.md) |
 | INC-002 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
 | INC-003 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
 | INC-004 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |

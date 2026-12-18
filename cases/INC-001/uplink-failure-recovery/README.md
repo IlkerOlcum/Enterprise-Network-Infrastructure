@@ -1,17 +1,17 @@
-# Restoring Connectivity After an Uplink Failure
+# Lab 02 — Uplink Failover Failure
 
 **Status: In progress — draft lab notes; traffic failover not yet verified.**
 
 ### Business problem
 
-The fictional Berlin warehouse relies on a single uplink to reach its central order management system. A physical link failure would interrupt access to critical workflows.
+Nordbridge Logistics requires at least two active uplinks to support critical warehouse applications. In the simulated incident, one active link failed and a standby link did not automatically take over. The network continued operating with only one active uplink, below the required capacity and redundancy level.
 
 ### Requirements and solution
 
-- Remove the individual uplink as a single point of failure.
-- Use LACP link aggregation with consistent member configuration.
-- Evaluate active/standby link selection and the trade-off between available bandwidth and standby capacity.
-- Validate service continuity during a simulated physical link failure.
+- Maintain two active links and two hot-standby links under normal conditions.
+- Automatically activate a standby link when an active link fails.
+- Take the Port-channel down when fewer than two links can remain active.
+- Investigate LACP system priority, port priority, maximum bundle and minimum links; reproduce the failure, identify its cause and validate the fix.
 
 ### Implementation & Validation
 
@@ -65,7 +65,7 @@ Verified the operational state:
 
 #### 5. Simulating a Physical Link Failure
 
-Simulate an active link failure and verify that a standby interface takes over while the Port-channel remains operational.
+Reproduce the failed standby takeover. Identify and correct the cause, then simulate an active link failure again and verify standby takeover. Also verify the Port-channel goes down if fewer than two links can remain active.
 
 **Evidence:** Before-and-after CLI outputs — pending validation and upload.
 
