@@ -1,86 +1,45 @@
 # Lab 02 — Uplink Failover Failure
 
-**Status: In progress — draft lab notes; traffic failover not yet verified.**
+**Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)
 
-### Business problem
+## Problem
 
-Nordbridge Logistics requires at least two active uplinks to support critical warehouse applications. In the simulated incident, one active link failed and a standby link did not automatically take over. The network continued operating with only one active uplink, below the required capacity and redundancy level.
+Nordbridge Logistics requires two active uplinks for critical warehouse applications. During a simulated link failure, the intended backup uplinks could not take over, leaving only one active link.
 
-### Requirements and solution
+Gi0/2 and Gi0/3 were suspended rather than available as standby links.
 
-- Maintain two active links and two hot-standby links under normal conditions.
-- Automatically activate a standby link when an active link fails.
-- Take the Port-channel down when fewer than two links can remain active.
-- Investigate LACP system priority, port priority, maximum bundle and minimum links; reproduce the failure, identify its cause and validate the fix.
+![Unavailable backup uplinks](evidence/01-standby-links-unavailable.png)
 
-### Implementation & Validation
+After Gi0/0 was shut down, only Gi0/1 remained bundled.
 
-#### 1. Establishing LACP EtherChannel
+![Failed uplink recovery](evidence/02-failed-uplink-recovery.png)
 
-Configured LACP between two switches using four physical links and verified successful aggregation.
+## Solution
 
-```cisco
-show etherchannel summary
-```
+Corrected the LACP negotiation configuration on the backup links (passive/passive to active/passive). Configured a maximum of two bundled members, establishing two active links and two hot-standby links.
 
-**Evidence:** Screenshot of all four member ports in the bundled (P) state — pending upload.
+![Restored active and hot-standby uplinks](evidence/03-active-and-hot-standby.png)
 
-#### 2. Identifying the Controlling Switch
+Inspected the LACP System ID and configured port priorities to influence member selection.
 
-Compared LACP system IDs to identify which switch controls active and standby link selection. The lower system priority wins; if priorities are equal, the lower system MAC address determines the controlling switch.
+![LACP system ID](evidence/05-lacp-system-id.png)
 
-```cisco
-show lacp sys-id
-```
+![LACP port priority configuration](evidence/06-lacp-port-priority.png)
 
-**Evidence:** CLI screenshots showing system priority and MAC address on both switches — pending upload.
+The priority output shows Gi0/2 and Gi0/3 set to 100, but still in hot-standby at the captured instant. A change in the preferred active members was not demonstrated.
 
-#### 3. Configuring Link Priorities
+## Result
 
-Configured LACP port priorities to determine which physical interfaces should be preferred for active membership. A lower numerical port priority indicates a higher preference.
+Before the repeat failure test, the corrected bundle had two active and two hot-standby members.
 
-```cisco
-lacp port-priority <priority>
-show lacp internal
-```
+![Operational active and standby member selection](evidence/04-member-selection-verification.png)
 
-**Evidence:** CLI screenshot showing member port priorities — pending upload.
+After disabling Gi0/0 and Gi0/2, Gi0/3 joined the bundle. Gi0/1 and Gi0/3 remained active, and Port-channel1 was operational (SU).
 
-#### 4. Implementing Active and Standby Links
+![Successful standby activation after uplink failures](evidence/07-successful-uplink-failover.png)
 
-Limited the EtherChannel to two active interfaces, leaving two additional interfaces in hot-standby mode.
+**Business outcome:** Restored the intended automatic backup-link activation in the lab. Two active links were present after the repeat failure test, compared with only one during the original failure.
 
-```cisco
-interface Port-channel1
- lacp max-bundle 2
-```
-
-Verified the operational state:
-
-```text
-1  Po1(SU)  LACP  Gi0/0(P)  Gi0/1(P)  Gi0/2(H)  Gi0/3(H)
-```
-
-**Evidence:** Two bundled (P) and two hot-standby (H) members confirmed by CLI output. Screenshot — pending upload.
-
-#### 5. Simulating a Physical Link Failure
-
-Reproduce the failed standby takeover. Identify and correct the cause, then simulate an active link failure again and verify standby takeover. Also verify the Port-channel goes down if fewer than two links can remain active.
-
-**Evidence:** Before-and-after CLI outputs — pending validation and upload.
-
-#### 6. Measuring Network Availability
-
-- Packet loss
-- Failover time
-- Service continuity
-- Link recovery
-
-**Evidence:** Continuous ping tests and measured recovery results — pending testing and upload.
-
-#### 7. Business Impact
-
-The intended benefit is to reduce operational disruption caused by individual uplink failures and improve warehouse network availability. The verified active/standby link selection supports this design objective; the actual service continuity and recovery performance will be assessed using the pending traffic tests. Device-level failures require additional resilience beyond link aggregation.
-
+The CLI evidence confirms member recovery and Port-channel status. Application continuity, packet loss and recovery time were not measured.
 
 [Return to enterprise project](../../../README.md)
