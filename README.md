@@ -6,6 +6,14 @@ An evolving, scenario-based network engineering portfolio built around the opera
 
 **Scope:** Nordbridge Logistics is fictional. Its incidents, employee counts and business requirements are simulated scenario assumptions. All technical results are obtained from lab exercises or explicitly marked as pending. This is not a production deployment or a claim of employment.
 
+## Target enterprise architecture
+
+![Nordbridge Logistics target enterprise network topology](architecture/nordbridge-target-topology.svg)
+
+[View the full-size architecture diagram](architecture/nordbridge-target-topology.svg)
+
+The diagram represents the **proposed end-state architecture**, not a fully deployed network. Each incident is reproduced in a focused Cisco CML lab using the relevant subset of devices, while retaining the same company context and design objectives. Individual component tests do not establish end-to-end availability of the combined architecture.
+
 ## Company profile
 
 | Attribute | Scenario assumption |
