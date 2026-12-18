@@ -1,130 +1,107 @@
 # Enterprise Network Infrastructure
 
-A hands-on enterprise networking portfolio focused on solving business problems through reliable network design, implementation, troubleshooting, and validation.
+## Nordbridge Logistics — Enterprise Network Modernization & Troubleshooting
 
-All projects are simulated lab environments, not production deployments. Work is developed in Cisco Modeling Labs (CML) alongside CCNP Enterprise (ENCOR and ENARSI) preparation.
+An evolving, scenario-based network engineering portfolio built around the operational challenges of a fictional German logistics company. Each case begins with a business problem, evaluates technical solutions, and validates the proposed implementation in a lab.
 
-## Portfolio roadmap
+**Scope:** Nordbridge Logistics is fictional. Its incidents, employee counts and business requirements are simulated scenario assumptions. All technical results are obtained from lab exercises or explicitly marked as pending. This is not a production deployment or a claim of employment.
 
-### 1. Layer 2 Switching
+## Company profile
 
-**Business objective:** Reliable VLAN connectivity and loop-free switching.
+| Attribute | Scenario assumption |
+| --- | --- |
+| Industry | Logistics and warehousing |
+| Headquarters | Berlin, Germany |
+| Branch offices | Hamburg and Munich |
+| Employees | 300 |
+| Departments | IT, Finance, HR and Operations |
+| Critical services | Order processing, shipment tracking and internal applications |
+| Cloud infrastructure | AWS-hosted applications |
+| Primary objectives | Availability, security, scalability and operational efficiency |
 
-- VLANs, 802.1Q trunking, DTP and VTP
-- EtherChannel: LACP, PAgP and static aggregation
-- STP, RSTP, MST and protection mechanisms
+## Incident and project roadmap
 
-**Status:** DTP timeout and LACP configuration tested; further troubleshooting labs and documentation in progress.
+| Case | Business problem | Proposed solution | Status |
+| --- | --- | --- | --- |
+| INC-001 | A failed warehouse uplink interrupts access to the order management system. | LACP EtherChannel and redundant links | Active/standby selection verified; traffic failover testing pending |
+| INC-002 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
+| INC-003 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
+| INC-004 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
+| INC-005 | A WAN link failure isolates a branch from internal services. | Multi-area OSPF, redundant paths and convergence testing | Planned |
+| INC-006 | The internet connection depends on a single service provider. | eBGP multihoming and routing policy | Planned |
+| INC-007 | Newly integrated networks use different routing protocols and have incomplete reachability. | Redistribution, route maps, route filtering and loop prevention | Planned |
+| INC-008 | Departments require isolated networks and secure communication between sites. | VRF, GRE, DMVPN, MPLS or SD-WAN, selected according to requirements | Planned |
+| INC-009 | Unauthorized endpoints or users can access restricted network resources. | ACLs, AAA, Layer 2 security and control-plane protection | Planned |
+| INC-010 | Address assignment failures, inconsistent device clocks and inefficient multicast distribution affect services. | DHCP, NAT/PAT, NTP/PTP and multicast troubleshooting | Planned |
+| INC-011 | Network faults are detected only after users report them. | SNMP, Syslog, NetFlow, IP SLA and telemetry | Planned |
+| INC-012 | Manual configuration changes are slow and prone to inconsistency. | Ansible, Python, APIs, automated backup and validation | Planned |
+| PRJ-013 | Management requires a resilient, secure and cost-conscious enterprise architecture. | Integrated network modernization design, risk assessment and business case | Planned |
 
-### 2. Network High Availability
+## First case: INC-001 — Critical Uplink Failure
 
-**Business objective:** Reduce service disruption caused by link and gateway failures.
+### Business problem
 
-- Link redundancy, LACP system and port priorities
-- LACP maximum bundle, hot standby and minimum links
-- HSRP and VRRP
-- Failover testing and service continuity measurement
+The fictional Berlin warehouse relies on a single uplink to reach its central order management system. A physical link failure would interrupt access to critical workflows.
 
-**Status:** LACP active/standby selection verified on IOSvL2. Traffic failover measurement pending; minimum links covered theoretically.
+### Requirements and solution
 
-### 3. Advanced Routing
+- Remove the individual uplink as a single point of failure.
+- Use LACP link aggregation with consistent member configuration.
+- Evaluate active/standby link selection and the trade-off between available bandwidth and standby capacity.
+- Validate service continuity during a simulated physical link failure.
 
-**Business objective:** Reliable reachability, scalable routing and controlled path selection.
+### Validation status
 
-- OSPFv2 and OSPFv3
-- EIGRP
-- BGP (iBGP and eBGP)
-- Route redistribution, filtering and summarization
-- Route maps and policy-based routing (PBR)
+In Cisco Modeling Labs, two IOSvL2 switches were connected using four physical interfaces. LACP maximum bundle was configured to permit two active links, and the CLI displayed two bundled and two hot-standby ports:
 
-**Status:** Planned.
+```text
+1  Po1(SU)  LACP  Gi0/0(P)  Gi0/1(P)  Gi0/2(H)  Gi0/3(H)
+```
 
-### 4. Network Virtualization & WAN
+This confirms link selection, not end-to-end availability. Continuous traffic testing, packet-loss measurement, recovery time and final configuration evidence are still pending. Minimum-links behavior has been covered theoretically but was not verified on the available IOSvL2 image.
 
-**Business objective:** Secure, scalable connectivity and network segmentation across locations.
+**Intended business impact:** Reduce disruption from individual physical link failures and support continuity of warehouse operations. Device-level failures require additional resilience beyond link aggregation.
 
-- VRF and VRF-Lite
-- GRE, DMVPN and MPLS
-- VXLAN
-- SD-WAN and SD-Access
+## Technical coverage
 
-**Status:** Planned; some technologies may require additional lab platforms.
+The cases are developed alongside CCNP Enterprise ENCOR and ENARSI preparation. The following nine domains organize the technologies used to solve the company's problems.
 
-### 5. Infrastructure Security
+| Domain | Technologies |
+| --- | --- |
+| Layer 2 Switching | VLANs, 802.1Q, DTP, VTP, LACP, PAgP, static EtherChannel, STP, RSTP, MST, PortFast, BPDU Guard, Root Guard, Loop Guard |
+| Network High Availability | LACP system/port priority, maximum bundle, minimum links, hot standby, HSRP, VRRP and failover measurement |
+| Advanced Routing | OSPFv2/v3, EIGRP, iBGP/eBGP, BFD, redistribution, route maps, filtering, summarization and PBR |
+| Network Virtualization & WAN | VRF-Lite, GRE, DMVPN, IPsec, MPLS, VXLAN, SD-WAN and SD-Access |
+| Infrastructure Security | IPv4/IPv6 ACLs, AAA, TACACS+, RADIUS, CoPP, uRPF, DHCP Snooping, DAI and Port Security |
+| Network Services | Static/dynamic NAT, PAT, DHCP/relay, NTP, PTP, IGMP, PIM, RPF and multicast |
+| Network Monitoring & Assurance | SNMP, Syslog, NetFlow/IPFIX, IP SLA, tracking and telemetry |
+| Network Automation | Ansible, Python, REST APIs, NETCONF, RESTCONF, backups and configuration validation |
+| Enterprise Network Design | Requirements, alternative designs, current/target architecture, CAPEX/OPEX/TCO, risk assessment and executive reporting |
 
-**Business objective:** Restrict unauthorized access and protect network infrastructure.
+Some technologies may require additional lab platforms or licensed images.
 
-- IPv4 and IPv6 ACLs
-- AAA, RADIUS and TACACS+
-- Control Plane Policing (CoPP)
-- Unicast Reverse Path Forwarding (uRPF)
-- DHCP Snooping
-- Dynamic ARP Inspection (DAI)
-- Port Security
+## Case documentation standard
 
-**Status:** Planned.
+Each incident or project will document:
 
-### 6. Network Services
+1. Business problem and operational impact
+2. Requirements and acceptance criteria
+3. Current architecture and root-cause analysis
+4. Alternative solutions and design rationale
+5. Implementation and relevant configurations
+6. Change plan and rollback procedure where applicable
+7. Testing, troubleshooting and validation evidence
+8. Measured technical results and limitations
+9. Intended or demonstrated business impact
 
-**Business objective:** Deliver reliable addressing, time synchronization and network services.
+No unmeasured metrics will be presented as achieved results. Sanitized CLI outputs, screenshots, topology files and configurations will be added as cases are completed.
 
-- NAT and PAT
-- DHCP and DHCP relay
-- NTP and PTP
-- Multicast: IGMP, PIM and RPF
+## Lab environment
 
-**Status:** Planned.
-
-### 7. Network Monitoring & Assurance
-
-**Business objective:** Improve operational visibility and identify connectivity or performance problems.
-
-- SNMP
-- Syslog
-- NetFlow and IPFIX
-- IP SLA and tracking
-- Network telemetry
-
-**Status:** Planned.
-
-### 8. Network Automation
-
-**Business objective:** Reduce repetitive manual work and improve configuration consistency.
-
-- Ansible
-- Python
-- REST APIs
-- NETCONF and RESTCONF
-- Configuration backups, deployment and validation
-
-**Status:** Planned.
-
-### 9. Enterprise Network Design
-
-**Business objective:** Translate business requirements into a resilient, secure and cost-conscious enterprise architecture.
-
-- Integrated enterprise network projects
-- Business requirements and design alternatives
-- Current-state and target-state architecture
-- Cost and risk analysis (CAPEX, OPEX and TCO)
-- Performance, reliability and security validation
-- Executive summary and business impact
-
-**Status:** Planned.
-
-## Project documentation standard
-
-Each project will include:
-
-- Business problem and requirements
-- Network architecture and design decisions
-- Implementation and relevant configurations
-- Test scenarios and troubleshooting workflow
-- Validation evidence and measured results
-- Business impact and limitations
-
-Only observed test results will be reported. Unmeasured outcomes will be marked as pending, and business benefits will be identified as intended or demonstrated in the lab.
+- Cisco Modeling Labs (CML)
+- Cisco IOSvL2 and other suitable virtual network devices
+- Additional tools and platforms as required by the scenario
 
 ## Related portfolio
 
-FortiGate, Palo Alto and Cisco FTD firewall and cloud security projects are maintained separately in [Network-Security](https://github.com/IlkerOlcum/Network-Security).
+Firewall and cloud security projects are maintained separately in [Network-Security](https://github.com/IlkerOlcum/Network-Security).
