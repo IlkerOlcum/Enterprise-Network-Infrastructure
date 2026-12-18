@@ -6,10 +6,6 @@
 
 Despite having three physical links in an LACP EtherChannel, 99.80% of the observed packets were concentrated on Gi0/1. This traffic imbalance left the other links largely unused during the test.
 
-The measured baseline used destination-MAC hashing (`dst-mac`) with the same destination MAC across the initial test flows.
-
-![Initial load-balancing configuration](evidence/01-initial-dst-mac.png)
-
 ![Before: traffic concentrated on Gi0/1](evidence/03-before-same-destination-mac.png)
 
 ## Solution
