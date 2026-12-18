@@ -74,7 +74,7 @@ Verified the operational state using Cisco IOS commands:
 
 ## Technical coverage
 
-The cases are developed alongside CCNP Enterprise ENCOR and ENARSI preparation. The following nine domains organize the technologies used to solve the company's problems.
+The following nine technical domains address Nordbridge Logistics' infrastructure challenges and business requirements.
 
 | Domain | Technologies |
 | --- | --- |
