@@ -8,6 +8,10 @@ Despite having three physical links in an LACP EtherChannel, 99.80% of the obser
 
 ![Before: traffic concentrated on Gi0/1](evidence/03-before-same-destination-mac.png)
 
+The baseline above used `dst-mac`. Switching to `src-dst-ip` also failed to spread traffic in the subsequent test. The configuration below was recreated after testing to illustrate that unsuccessful attempt.
+
+![Recreated configuration of unsuccessful src-dst-ip test](evidence/06-src-dst-ip-recreated.png)
+
 ## Solution
 
 Evaluated the EtherChannel load-balancing configuration and tested `src-dst-ip` and `dst-ip`. Neither improved distribution in this lab. Reconfigured the hashing method to `dst-mac` and introduced distinct destination MAC addresses, enabling traffic to spread across the three member links.
