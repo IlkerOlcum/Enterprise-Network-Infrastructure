@@ -58,17 +58,19 @@ The fictional Berlin warehouse relies on a single uplink to reach its central or
 - Evaluate active/standby link selection and the trade-off between available bandwidth and standby capacity.
 - Validate service continuity during a simulated physical link failure.
 
-### Validation status
+### Implementation & Validation
 
-In Cisco Modeling Labs, two IOSvL2 switches were connected using four physical interfaces. LACP maximum bundle was configured to permit two active links, and the CLI displayed two bundled and two hot-standby ports:
+Implemented LACP EtherChannel between two switches using four physical links to provide link redundancy. Configured LACP priorities and maximum bundle settings to establish two active links and two hot-standby links.
+
+Verified the operational state using Cisco IOS commands:
 
 ```text
 1  Po1(SU)  LACP  Gi0/0(P)  Gi0/1(P)  Gi0/2(H)  Gi0/3(H)
 ```
 
-This confirms link selection, not end-to-end availability. Continuous traffic testing, packet-loss measurement, recovery time and final configuration evidence are still pending. Minimum-links behavior has been covered theoretically but was not verified on the available IOSvL2 image.
+**Validation:** Successful aggregation and standby link selection confirmed. Traffic failover and recovery time measurements are pending.
 
-**Intended business impact:** Reduce disruption from individual physical link failures and support continuity of warehouse operations. Device-level failures require additional resilience beyond link aggregation.
+**Business Impact:** The solution is designed to reduce service disruption caused by individual link failures and improve warehouse network availability. Device-level failures require additional resilience beyond link aggregation.
 
 ## Technical coverage
 
