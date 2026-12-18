@@ -32,19 +32,19 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 | Case | Business problem | Proposed solution | Status / result |
 | --- | --- | --- | --- |
 | INC-001 · [Lab 01 — Resolving Uplink Traffic Imbalance](cases/INC-001/uplink-traffic-imbalance-resolution/README.md) | Traffic is concentrated on a single aggregated uplink. | EtherChannel traffic distribution optimization | Completed — busiest link's observed packet share reduced from 99.80% to 33.66% in the lab. |
-| INC-001 · [Lab 02 — Uplink Failover Failure](cases/INC-001/uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Completed — standby recovery restored; two members bundled even after two links were shut down. |
-| INC-002 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
-| INC-003 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
-| INC-004 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
-| INC-005 | A WAN link failure isolates a branch from internal services. | Multi-area OSPF, redundant paths and convergence testing | Planned |
-| INC-006 | The internet connection depends on a single service provider. | eBGP multihoming and routing policy | Planned |
-| INC-007 | Newly integrated networks use different routing protocols and have incomplete reachability. | Redistribution, route maps, route filtering and loop prevention | Planned |
-| INC-008 | Departments require isolated networks and secure communication between sites. | VRF, GRE, DMVPN, MPLS or SD-WAN, selected according to requirements | Planned |
-| INC-009 | Unauthorized endpoints or users can access restricted network resources. | ACLs, AAA, Layer 2 security and control-plane protection | Planned |
-| INC-010 | Address assignment failures, inconsistent device clocks and inefficient multicast distribution affect services. | DHCP, NAT/PAT, NTP/PTP and multicast troubleshooting | Planned |
-| INC-011 | Network faults are detected only after users report them. | SNMP, Syslog, NetFlow, IP SLA and telemetry | Planned |
-| INC-012 | Manual configuration changes are slow and prone to inconsistency. | Ansible, Python, APIs, automated backup and validation | Planned |
-| PRJ-013 | Management requires a resilient, secure and cost-conscious enterprise architecture. | Integrated network modernization design, risk assessment and business case | Planned |
+| INC-002 · [Lab 02 — Uplink Failover Failure](cases/INC-002/uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Completed — standby recovery restored; two members bundled even after two links were shut down. |
+| INC-003 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
+| INC-004 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
+| INC-005 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
+| INC-006 | A WAN link failure isolates a branch from internal services. | Multi-area OSPF, redundant paths and convergence testing | Planned |
+| INC-007 | The internet connection depends on a single service provider. | eBGP multihoming and routing policy | Planned |
+| INC-008 | Newly integrated networks use different routing protocols and have incomplete reachability. | Redistribution, route maps, route filtering and loop prevention | Planned |
+| INC-009 | Departments require isolated networks and secure communication between sites. | VRF, GRE, DMVPN, MPLS or SD-WAN, selected according to requirements | Planned |
+| INC-010 | Unauthorized endpoints or users can access restricted network resources. | ACLs, AAA, Layer 2 security and control-plane protection | Planned |
+| INC-011 | Address assignment failures, inconsistent device clocks and inefficient multicast distribution affect services. | DHCP, NAT/PAT, NTP/PTP and multicast troubleshooting | Planned |
+| INC-012 | Network faults are detected only after users report them. | SNMP, Syslog, NetFlow, IP SLA and telemetry | Planned |
+| INC-013 | Manual configuration changes are slow and prone to inconsistency. | Ansible, Python, APIs, automated backup and validation | Planned |
+| PRJ-014 | Management requires a resilient, secure and cost-conscious enterprise architecture. | Integrated network modernization design, risk assessment and business case | Planned |
 
 ## Project scope
 
