@@ -42,4 +42,4 @@ After disabling Gi0/0 and Gi0/2, Gi0/3 joined the bundle. Gi0/1 and Gi0/3 remain
 
 The CLI evidence confirms member recovery and Port-channel status. Application continuity, packet loss and recovery time were not measured.
 
-[Return to enterprise project](../../../README.md)
+[Return to enterprise project](../README.md)

@@ -31,8 +31,8 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 
 | Case | Business problem | Proposed solution | Status / result |
 | --- | --- | --- | --- |
-| INC-001 · [Lab 01 — Resolving Uplink Traffic Imbalance](cases/INC-001/uplink-traffic-imbalance-resolution/README.md) | Traffic is concentrated on a single aggregated uplink. | EtherChannel traffic distribution optimization | Completed — busiest link's observed packet share reduced from 99.80% to 33.66% in the lab. |
-| INC-002 · [Lab 02 — Uplink Failover Failure](cases/INC-002/uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Completed — standby recovery restored; two members bundled even after two links were shut down. |
+| INC-001 · [Lab 01 — Resolving Uplink Traffic Imbalance](INC-001-uplink-traffic-imbalance-resolution/README.md) | Traffic is concentrated on a single aggregated uplink. | EtherChannel traffic distribution optimization | Completed — busiest link's observed packet share reduced from 99.80% to 33.66% in the lab. |
+| INC-002 · [Lab 02 — Uplink Failover Failure](INC-002-uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Completed — standby recovery restored; two members bundled even after two links were shut down. |
 | INC-003 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
 | INC-004 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
 | INC-005 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |

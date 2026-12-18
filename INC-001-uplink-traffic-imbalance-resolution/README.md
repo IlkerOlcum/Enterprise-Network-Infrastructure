@@ -26,4 +26,4 @@ Verified the packet distribution using interface counters on the receiving switc
 
 The result demonstrates improved packet distribution in the lab. Different traffic workloads were used; throughput and production performance were not measured.
 
-[Return to enterprise project](../../../README.md)
+[Return to enterprise project](../README.md)
