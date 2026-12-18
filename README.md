@@ -33,7 +33,7 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 | --- | --- | --- | --- |
 | INC-001 · [Lab 01 — Resolving Uplink Traffic Imbalance](INC-001-uplink-traffic-imbalance-resolution/README.md) | Traffic is concentrated on a single aggregated uplink. | EtherChannel traffic distribution optimization | Completed — busiest link's observed packet share reduced from 99.80% to 33.66% in the lab. |
 | INC-002 · [Lab 02 — Uplink Failover Failure](INC-002-uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Completed — standby recovery restored; two members bundled even after two links were shut down. |
-| INC-003 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
+| INC-003 · [Lab 03 — Restoring Department Network Connectivity](INC-003-department-network-connectivity-restoration/README.md) | IT and Finance VLANs lose inter-switch connectivity after trunk configuration changes. | DTP negotiation and allowed VLAN troubleshooting | Completed — connectivity restored to both departments in the lab. |
 | INC-004 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
 | INC-005 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
 | INC-006 | A WAN link failure isolates a branch from internal services. | Multi-area OSPF, redundant paths and convergence testing | Planned |
