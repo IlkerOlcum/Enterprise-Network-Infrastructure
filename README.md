@@ -127,11 +127,11 @@ Simulate an active link failure and verify that a standby interface takes over w
 
 The intended benefit is to reduce operational disruption caused by individual uplink failures and improve warehouse network availability. The verified active/standby link selection supports this design objective; the actual service continuity and recovery performance will be assessed using the pending traffic tests. Device-level failures require additional resilience beyond link aggregation.
 
-### 8. EtherChannel Load Balancing — Lab 01
+### 8. Resolving Uplink Traffic Imbalance — Lab 01
 
 Investigated concentrated member-link traffic and demonstrated a more balanced packet distribution across three LACP links by introducing distinct destination MAC addresses while retaining `dst-mac` hashing. The busiest member's observed packet share decreased from 99.80% to 33.66%. The runs used different traffic volumes and destinations; this is a distribution demonstration, not a throughput or failover benchmark.
 
-[Read the complete lab, measured results, troubleshooting steps and five CLI screenshots](cases/INC-001/etherchannel-load-balancing/README.md).
+[Read the case, solution and validation evidence](cases/INC-001/uplink-traffic-imbalance-resolution/README.md).
 
 ## Technical coverage
 

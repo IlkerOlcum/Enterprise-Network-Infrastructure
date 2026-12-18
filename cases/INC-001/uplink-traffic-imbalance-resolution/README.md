@@ -1,4 +1,4 @@
-# Lab 01 — EtherChannel Load Balancing
+# Lab 01 — Resolving Uplink Traffic Imbalance
 
 **Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)
 
