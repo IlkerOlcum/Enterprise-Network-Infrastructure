@@ -27,17 +27,12 @@ The diagram represents the **proposed end-state architecture**, not a fully depl
 | Cloud infrastructure | AWS-hosted applications |
 | Primary objectives | Availability, security, scalability and operational efficiency |
 
-## Documented cases
+## Documented Projects
 
-| Case | Result |
-| --- | --- |
-| [Lab 01 — Resolving Uplink Traffic Imbalance](cases/INC-001/uplink-traffic-imbalance-resolution/README.md) | Busiest link's packet share reduced from 99.80% to 33.66% in the lab. |
-
-## Incident and project roadmap
-
-| Case | Business problem | Proposed solution | Status |
+| Case | Business problem | Proposed solution | Status / result |
 | --- | --- | --- | --- |
-| INC-001 | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | Traffic distribution documented; [Lab 02 — Uplink Failover Failure (in progress)](cases/INC-001/uplink-failure-recovery/README.md) |
+| INC-001 · [Lab 01 — Resolving Uplink Traffic Imbalance](cases/INC-001/uplink-traffic-imbalance-resolution/README.md) | Traffic is concentrated on a single aggregated uplink. | EtherChannel traffic distribution optimization | Completed — busiest link's observed packet share reduced from 99.80% to 33.66% in the lab. |
+| INC-001 · [Lab 02 — Uplink Failover Failure](cases/INC-001/uplink-failure-recovery/README.md) | A standby uplink fails to take over after an active link failure, leaving fewer than the required two active links. | LACP redundancy and failover troubleshooting | In progress |
 | INC-002 | A trunk negotiation failure prevents department VLANs from communicating across switches. | 802.1Q, DTP troubleshooting and consistent trunk configuration | DTP timeout reproduced; documentation pending |
 | INC-003 | Redundant switch connections create a Layer 2 loop and disrupt operations. | RSTP, MST and STP protections | Planned |
 | INC-004 | A gateway outage disconnects users from critical applications. | HSRP or VRRP with failover testing | Planned |
