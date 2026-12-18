@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc"><title id="title">Nordbridge Logistics target enterprise network architecture</title><desc id="desc">Proposed architecture with two branch sites, AWS services, redundant internet providers, redundant headquarters edge and firewall, core switches, access switching, department VLANs and management services. Components are tested separately.</desc><g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1440" height="1040" rx="0" fill="#f4f7fa" stroke="#f4f7fa" stroke-width="1.5"/>
+<rect x="0" y="0" width="1440" height="93" rx="0" fill="#112b43" stroke="#112b43" stroke-width="1.5"/>
+<text x="36" y="38" fill="#ffffff" font-size="26" text-anchor="start" font-weight="700">NORDBRIDGE LOGISTICS</text>
+<text x="36" y="66" fill="#b8d5e7" font-size="17" text-anchor="start" font-weight="500">Enterprise network modernization | target logical architecture</text>
+<text x="1404" y="37" fill="#85d5d6" font-size="14" text-anchor="end" font-weight="700">DESIGN / PLANNED</text>
+<text x="1404" y="65" fill="#d1e2ee" font-size="15" text-anchor="end" font-weight="500">Berlin • Hamburg • Munich</text>
+<rect x="36" y="119" width="342" height="69" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="49" y="134" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M58 153 H82 M70 142 V164 M58 153 l5 -4 m-5 4 l5 4 M82 153 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="148" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">Hamburg branch</text>
+<text x="102" y="168" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">WAN router / local LAN</text>
+<rect x="549" y="119" width="342" height="69" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="562" y="134" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M571 153 H595 M583 142 V164 M571 153 l5 -4 m-5 4 l5 4 M595 153 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="615" y="148" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">Munich branch</text>
+<text x="615" y="168" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">WAN router / local LAN</text>
+<rect x="1062" y="119" width="342" height="69" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="1075" y="134" width="42" height="38" rx="7" fill="#3260a1" stroke="#3260a1" stroke-width="1.5"/>
+<path d="M1085 157 H1108 Q1113 147 1103 147 Q1097 136 1090 147 Q1079 149 1085 157" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1128" y="148" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">AWS cloud</text>
+<text x="1128" y="168" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Private application network</text>
+<path d="M207 188 V216" fill="none" stroke="#3260a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M720 188 V216" fill="none" stroke="#3260a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M1233 188 V216" fill="none" stroke="#3260a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="36" y="216" width="1368" height="45" rx="10" fill="#e7effc" stroke="#87a8d7" stroke-width="1.5"/>
+<text x="720" y="236" fill="#265287" font-size="16" text-anchor="middle" font-weight="700">WAN TRANSPORT / INTERNET</text>
+<text x="720" y="252" fill="#4d6e99" font-size="12" text-anchor="middle" font-weight="500">Secure site-to-site VPN overlay (planned)</text>
+<rect x="36" y="338" width="1368" height="634" rx="14" fill="#ecf2f7" stroke="#c4d5e1" stroke-width="1.5"/>
+<text x="57" y="368" fill="#18324a" font-size="20" text-anchor="start" font-weight="700">BERLIN HEADQUARTERS</text>
+<text x="1383" y="368" fill="#52697d" font-size="14" text-anchor="end" font-weight="500">Redundant campus and warehouse network</text>
+<rect x="380" y="278" width="260" height="58" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="393" y="293" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M402 312 H426 M414 301 V323 M402 312 l5 -4 m-5 4 l5 4 M426 312 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="307" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">ISP A</text>
+<text x="446" y="327" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Primary circuit</text>
+<rect x="800" y="278" width="260" height="58" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="813" y="293" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M822 312 H846 M834 301 V323 M822 312 l5 -4 m-5 4 l5 4 M846 312 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="866" y="307" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">ISP B</text>
+<text x="866" y="327" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Secondary circuit</text>
+<path d="M510 261 V278" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510 336 V392" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 261 V278" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 336 V392" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="392" width="260" height="65" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="393" y="407" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M402 426 H426 M414 415 V437 M402 426 l5 -4 m-5 4 l5 4 M426 426 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="421" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">EDGE-01</text>
+<text x="446" y="441" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">eBGP / routing policy</text>
+<rect x="800" y="392" width="260" height="65" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="813" y="407" width="42" height="38" rx="7" fill="#315475" stroke="#315475" stroke-width="1.5"/>
+<path d="M822 426 H846 M834 415 V437 M822 426 l5 -4 m-5 4 l5 4 M846 426 l-5 -4 m5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="866" y="421" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">EDGE-02</text>
+<text x="866" y="441" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">eBGP / routing policy</text>
+<path d="M640 424 H800" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720" y="416" fill="#52697d" font-size="14" text-anchor="middle" font-weight="500">iBGP</text>
+<path d="M510 457 V491 M930 457 V491" fill="none" stroke="#52728a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="491" width="680" height="68" rx="10" fill="#fff5ed" stroke="#d1a283" stroke-width="1.5"/>
+<text x="720" y="519" fill="#9b4a25" font-size="19" text-anchor="middle" font-weight="700">FIREWALL HA PAIR</text>
+<text x="720" y="543" fill="#8b5a3c" font-size="15" text-anchor="middle" font-weight="500">Perimeter policy • NAT • IPsec VPN</text>
+<path d="M510 559 V593 M930 559 V593" fill="none" stroke="#52728a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="593" width="260" height="66" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="393" y="608" width="42" height="38" rx="7" fill="#087f85" stroke="#087f85" stroke-width="1.5"/>
+<rect x="399" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="410" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="421" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<path d="M402 632 H426" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="622" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">CORE-01</text>
+<text x="446" y="642" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">L3 / HSRP / OSPF</text>
+<rect x="800" y="593" width="260" height="66" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="813" y="608" width="42" height="38" rx="7" fill="#087f85" stroke="#087f85" stroke-width="1.5"/>
+<rect x="819" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="830" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="841" y="620" width="8" height="6" rx="1" fill="#ffffff"/>
+<path d="M822 632 H846" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="866" y="622" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">CORE-02</text>
+<text x="866" y="642" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">L3 / HSRP / OSPF</text>
+<path d="M640 617 H800 M640 626 H800" fill="none" stroke="#098b88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720" y="610" fill="#087f85" font-size="13" text-anchor="middle" font-weight="700">Routed LACP</text>
+<rect x="1120" y="465" width="258" height="172" rx="10" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<text x="1136" y="494" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">MANAGEMENT</text>
+<text x="1136" y="519" fill="#18324a" font-size="15" text-anchor="start" font-weight="500">Monitoring server</text>
+<text x="1136" y="542" fill="#18324a" font-size="14" text-anchor="start" font-weight="500">SNMP · Syslog · NetFlow</text>
+<text x="1136" y="570" fill="#18324a" font-size="15" text-anchor="start" font-weight="500">Automation controller</text>
+<text x="1136" y="593" fill="#18324a" font-size="14" text-anchor="start" font-weight="500">Ansible · API · backups</text>
+<text x="1136" y="620" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Management VLAN / VRF</text>
+<path d="M1060 633 H1092 V551 H1120" fill="none" stroke="#8b63ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="58" y="465" width="258" height="172" rx="10" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<text x="74" y="494" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">NETWORK CONTROLS</text>
+<text x="74" y="519" fill="#18324a" font-size="15" text-anchor="start" font-weight="500">AAA &amp; access policies</text>
+<text x="74" y="543" fill="#18324a" font-size="14" text-anchor="start" font-weight="500">DHCP Snooping / DAI</text>
+<text x="74" y="570" fill="#18324a" font-size="15" text-anchor="start" font-weight="500">STP protection</text>
+<text x="74" y="593" fill="#18324a" font-size="14" text-anchor="start" font-weight="500">ACL / segmentation</text>
+<text x="74" y="620" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Applied as required</text>
+<path d="M495 659 V695 H400 V750 M507 659 V705 H412 V750" fill="none" stroke="#098b88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 659 V715 H1030 V750" fill="none" stroke="#52728a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 659 V680 L420 748 M520 659 V671 L1018 748" fill="none" stroke="#8c6b41" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="397" y="728" fill="#087f85" font-size="13" text-anchor="end" font-weight="700">LACP trunk</text>
+<text x="1060" y="730" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Trunk</text>
+<rect x="650" y="707" width="139" height="28" rx="4" fill="#ecf2f7" stroke="#ecf2f7" stroke-width="1.5"/>
+<text x="720" y="726" fill="#8c6b41" font-size="12" text-anchor="middle" font-weight="700">STP alternate paths</text>
+<rect x="257" y="750" width="300" height="65" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="270" y="765" width="42" height="38" rx="7" fill="#087f85" stroke="#087f85" stroke-width="1.5"/>
+<rect x="276" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="287" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="298" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<path d="M279 789 H303" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="323" y="779" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">ACCESS-WH</text>
+<text x="323" y="799" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Warehouse access</text>
+<rect x="882" y="750" width="300" height="65" rx="9" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<rect x="895" y="765" width="42" height="38" rx="7" fill="#087f85" stroke="#087f85" stroke-width="1.5"/>
+<rect x="901" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="912" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<rect x="923" y="777" width="8" height="6" rx="1" fill="#ffffff"/>
+<path d="M904 789 H928" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="948" y="779" fill="#18324a" font-size="17" text-anchor="start" font-weight="700">ACCESS-OFF</text>
+<text x="948" y="799" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Office access</text>
+<path d="M407 815 V846 M1032 815 V846" fill="none" stroke="#52728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="219" y="846" width="376" height="100" rx="10" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<text x="407" y="875" fill="#18324a" font-size="17" text-anchor="middle" font-weight="700">Warehouse endpoints</text>
+<text x="407" y="900" fill="#52697d" font-size="15" text-anchor="middle" font-weight="500">Operations  •  Guest / IoT</text>
+<text x="407" y="924" fill="#087f85" font-size="14" text-anchor="middle" font-weight="700">VLAN 30  •  VLAN 40</text>
+<rect x="844" y="846" width="376" height="100" rx="10" fill="#ffffff" stroke="#b8cad9" stroke-width="1.5"/>
+<text x="1032" y="875" fill="#18324a" font-size="17" text-anchor="middle" font-weight="700">Office endpoints</text>
+<text x="1032" y="900" fill="#52697d" font-size="15" text-anchor="middle" font-weight="500">IT  •  Finance  •  HR</text>
+<text x="1032" y="924" fill="#087f85" font-size="14" text-anchor="middle" font-weight="700">VLAN 10  •  VLAN 20  •  VLAN 50</text>
+<path d="M40 990 H73" fill="none" stroke="#52728a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="995" fill="#18324a" font-size="13" text-anchor="start" font-weight="500">Logical network link</text>
+<path d="M286 986 H319 M286 993 H319" fill="none" stroke="#098b88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="329" y="995" fill="#18324a" font-size="13" text-anchor="start" font-weight="500">LACP bundle</text>
+<path d="M485 990 H518" fill="none" stroke="#8c6b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="528" y="995" fill="#18324a" font-size="13" text-anchor="start" font-weight="500">Alternate path</text>
+<path d="M686 990 H719" fill="none" stroke="#8b63ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="729" y="995" fill="#18324a" font-size="13" text-anchor="start" font-weight="500">Management</text>
+<text x="1400" y="995" fill="#52697d" font-size="13" text-anchor="end" font-weight="700">Illustrative design • not an integrated deployment</text>
+<text x="36" y="1022" fill="#52697d" font-size="13" text-anchor="start" font-weight="500">Fictional company scenario | CML case labs validate individual components separately.</text>
+</g></svg>
