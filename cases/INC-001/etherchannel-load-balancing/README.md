@@ -10,7 +10,9 @@ Despite having three physical links in an LACP EtherChannel, 99.80% of the obser
 
 ## Solution
 
-Analyzed the EtherChannel hashing method and traffic characteristics. The initial traffic shared the same destination MAC address. Introduced distinct destination MAC addresses while retaining destination-MAC load balancing (`dst-mac`), allowing traffic to be distributed across the three member links.
+Evaluated the EtherChannel load-balancing configuration and tested `src-dst-ip` and `dst-ip`. Neither improved distribution in this lab. Reconfigured the hashing method to `dst-mac` and introduced distinct destination MAC addresses, enabling traffic to spread across the three member links.
+
+![Verified final EtherChannel load-balancing configuration](evidence/04-final-dst-mac.png)
 
 ## Result
 
