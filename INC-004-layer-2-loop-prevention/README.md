@@ -5,7 +5,7 @@
 
 ## Business problem
 
-Following a simulated switch maintenance change, the warehouse network (VLAN 120) can no longer reach a peer in the same VLAN. The physical trunk is still connected, but traffic is blocked at the boundary between the MST and Rapid-PVST+ domains. The scenario represents a potential interruption to warehouse applications, not a measured production outage.
+After a configuration change, the warehouse network (VLAN 120) lost connectivity. The physical connection was active, but a spanning-tree inconsistency blocked network traffic. This incident was reproduced in a simulated lab.
 
 ## Requirements
 
