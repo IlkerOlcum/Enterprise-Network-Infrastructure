@@ -1,3 +1,5 @@
+![Enterprise Network Infrastructure — project cover](assets/cover.jpg)
+
 # Enterprise Network Infrastructure
 
 ## Nordbridge Logistics — Enterprise Network Modernization & Troubleshooting
