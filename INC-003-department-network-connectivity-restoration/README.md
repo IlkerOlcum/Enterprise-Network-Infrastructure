@@ -4,7 +4,7 @@
 
 ## Incident 1 — Department-wide connectivity failure
 
-### Problem
+### Business Problem
 
 Following a simulated switch configuration change, neither the IT department (VLAN 10) nor the Finance department (VLAN 20) could communicate across the inter-switch link. Both test destinations returned 0/5 successful ping replies.
 
@@ -26,7 +26,7 @@ The DTP state changed to TRUNK/DESIRABLE/TRUNK, confirming successful trunk nego
 
 ## Incident 2 — Finance VLAN connectivity failure
 
-### Problem
+### Business Problem
 
 The trunk was operational, but Finance could not communicate across it because VLAN 20 was excluded from the allowed VLAN list on S1. IT remained reachable (4/5 replies), while Finance returned 0/5.
 

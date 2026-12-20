@@ -1,85 +1,48 @@
-# Lab 04 — Layer 2 Loop Prevention and Multi-Region MST
+# Lab 04 — Restoring Warehouse Connectivity After a PVST Simulation Failure
 
-**Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)  
-**Status:** In progress — configuration and validation are ongoing.
+**Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)
 
-## Business problem
-
-In the simulated logistics network, redundant Layer 2 links must remain usable without creating forwarding loops or unnecessary disruption to warehouse operations. Different switch regions support different VLAN ranges; a consistent spanning-tree design is required across region boundaries.
-
-## Requirements
-
-- Preserve redundant physical paths while preventing Layer 2 forwarding loops.
-- Permit only the required VLANs on inter-switch trunks.
-- Use static 802.1Q trunks with DTP explicitly disabled and VLAN 999 as a consistent unused native VLAN.
-- Configure and validate MST regional membership, instance mappings and root elections.
-- Record port states and test recovery after a redundant link fails.
-
-## Lab topology
-
-The current five-switch CML exercise uses SW1, SW3, SW4, SW5 and SW6. SW2 is omitted from the original exercise to fit the five-node lab limit.
-
-| MST region | Switches | Required service VLANs |
-| --- | --- | --- |
-| Region12 | SW1 | 1–100 |
-| Region34 | SW3, SW4 | 1–150 |
-| Region56 | SW5, SW6 | 51–150 |
-
-| Inter-switch link | Allowed service VLANs |
-| --- | --- |
-| SW1 Gi0/1 — SW3 Gi0/1 | 1–100 |
-| SW3 Gi0/0 — SW4 Gi0/0 | 1–150 |
-| SW3 Gi0/2 — SW5 Gi0/1 | 51–150 |
-| SW4 Gi0/1 — SW6 Gi0/1 | 51–150 |
-| SW5 Gi0/0 — SW6 Gi0/0 | 51–150 |
-
-## Implementation log
-
-### Step 1 — VLAN and trunk preparation
-
-- Required service VLANs created on each switch (VLAN 1 exists by default).
-- Static inter-switch trunks and restricted allowed VLAN ranges configured, as reported during the exercise.
-- DTP disabled on static trunk interfaces.
-- Native VLAN 999 configuration in progress.
-
-Example intended configuration for the SW1–SW3 link:
-
-```cisco
-interface GigabitEthernet0/1
- switchport trunk encapsulation dot1q
- switchport mode trunk
- switchport trunk allowed vlan 1-100
- switchport nonegotiate
- switchport trunk native vlan 999
+```mermaid
+flowchart LR
+  A["SW3 · MST<br/>CIST priority 8192<br/>VLAN 120: 192.168.120.3"] ---|"Gi0/2 ↔ Gi0/1<br/>802.1Q · VLANs 1, 120"| B["SW5 · Rapid-PVST+<br/>VLAN 120: 192.168.120.5"]
 ```
 
-#### SW6 trunk misconfiguration — observed and corrected
+## Business Problem
 
-Initial `show interfaces trunk` output showed only Gi0/1 as trunking, in dynamic auto mode with negotiated 802.1Q encapsulation, native VLAN 999 and allowed VLANs 1–4094. Gi0/0 was absent from the trunk table. The output did not match the design requirement for two static trunks restricted to VLANs 51–150.
+After a configuration change, the warehouse network (VLAN 120) lost connectivity. The physical connection was active, but a spanning-tree inconsistency blocked network traffic. The initial ping test returned 0/5 successful replies.
 
-Configured both SW6 uplink interfaces as static trunks with explicit dot1q encapsulation, restricted allowed VLANs and native VLAN 999. DTP disablement was included in the corrective configuration instructions; its actual operational state requires a separate check.
+![VLAN 120 connectivity failure](evidence/01-connectivity-failure.png)
 
-The follow-up `show interfaces trunk` output confirmed the following (transcribed from the lab screenshots):
+The command `show spanning-tree inconsistentports` on SW3 identified a PVST simulation inconsistency on Gi0/2.
 
-| Interface | Mode before → after | Status before → after | Allowed VLANs before → after | Native VLAN after |
-| --- | --- | --- | --- | --- |
-| Gi0/0 | Not listed → on | Not listed → trunking | Not listed → 51–150 | 999 |
-| Gi0/1 | auto → on | trunking → trunking | 1–4094 → 51–150 | 999 |
+![PVST simulation inconsistency on SW3](evidence/02-pvst-inconsistent-port.png)
 
-**Observed result:** Both SW6 uplinks now appear as static 802.1Q trunks carrying only the intended service VLANs. End-to-end VLAN reachability, DTP state and MST convergence are not yet verified.
+On SW5, `show spanning-tree vlan 120` showed that VLAN 120 had become root with an effective priority of 4216 (4096 + VLAN ID 120). This was lower than the MST CIST root priority of 8192 on SW3. As a result, MST received a superior BPDU for VLAN 120 and blocked the boundary port to prevent inconsistent forwarding.
 
-## Validation plan
+![Incorrect VLAN 120 priority on SW5](evidence/03-vlan120-root-cause.png)
 
-| Test | Evidence required | Result |
+## Solution
+
+Restored the VLAN 120 bridge priority on SW5 to 24576 so that it was higher than the CIST root priority. The CIST root and spanning-tree protections were preserved.
+
+```cisco
+spanning-tree vlan 120 priority 24576
+```
+
+![Corrected VLAN 120 priority](evidence/04-correct-priority.webp)
+
+## Result
+
+SW3 reported that the PVST simulation inconsistency was cleared on Gi0/2. Once the network recovered, the final ping test returned 5/5 successful replies.
+
+![Restored connectivity after clearing the inconsistency](evidence/05-connectivity-restored.png)
+
+| Metric | During incident | After correction |
 | --- | --- | --- |
-| Static trunk and required VLANs | `show interfaces trunk` | SW6 verified; remaining switches pending |
-| MST region and instance mappings | `show spanning-tree mst configuration` | Pending |
-| CIST and MSTI root elections | `show spanning-tree mst` | Pending |
-| Boundary and redundant port roles | `show spanning-tree mst` and interface details | Pending |
-| Redundant-link failure and recovery | Before/after port states and connectivity tests | Pending |
+| ICMP success | 0/5 (0%) | 5/5 (100%) |
+| PVST simulation | Inconsistent | Cleared |
+| ICMP RTT (min/avg/max) | No replies | 2/2/4 ms |
 
-## Business impact
-
-Expected benefit: improved Layer 2 reliability and controlled traffic forwarding across regional links. No measured availability, convergence time or connectivity outcome is claimed until the lab evidence is recorded.
+**Business outcome:** Restored connectivity for the simulated warehouse VLAN while keeping spanning-tree loop protection enabled. Exact recovery time and application availability were not measured.
 
 [Return to enterprise project](../README.md)

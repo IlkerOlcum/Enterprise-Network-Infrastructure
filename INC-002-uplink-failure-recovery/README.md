@@ -2,7 +2,7 @@
 
 **Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)
 
-## Problem
+## Business Problem
 
 Nordbridge Logistics requires two active uplinks for critical warehouse applications. During a simulated link failure, the intended backup uplinks could not take over, leaving only one active link.
 
