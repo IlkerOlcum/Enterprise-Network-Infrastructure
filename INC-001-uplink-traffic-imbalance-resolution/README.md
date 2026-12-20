@@ -2,7 +2,7 @@
 
 **Environment:** Cisco Modeling Labs (CML) | Nordbridge Logistics (simulated enterprise)
 
-## Problem
+## Business Problem
 
 Despite having three physical links in an LACP EtherChannel, 99.80% of the observed packets were concentrated on Gi0/1. This traffic imbalance left the other links largely unused during the test.
 
