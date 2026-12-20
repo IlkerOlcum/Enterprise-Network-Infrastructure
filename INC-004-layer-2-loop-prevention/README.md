@@ -7,7 +7,7 @@ flowchart LR
   A["SW3 · MST<br/>CIST priority 8192<br/>VLAN 120: 192.168.120.3"] ---|"Gi0/2 ↔ Gi0/1<br/>802.1Q · VLANs 1, 120"| B["SW5 · Rapid-PVST+<br/>VLAN 120: 192.168.120.5"]
 ```
 
-## Problem
+## Business Problem
 
 After a configuration change, the warehouse network (VLAN 120) lost connectivity. The physical connection was active, but a spanning-tree inconsistency blocked network traffic. The initial ping test returned 0/5 successful replies.
 
