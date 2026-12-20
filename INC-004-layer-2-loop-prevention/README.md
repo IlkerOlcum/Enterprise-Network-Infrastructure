@@ -72,4 +72,4 @@ Restored Layer 2 reachability for the simulated warehouse VLAN while preserving 
 
 **Reference:** [Cisco — PVST Simulation on MST Switches](https://www.cisco.com/c/en/us/support/docs/lan-switching/multiple-instance-stp-mistp-8021s/116464-configure-pvst-00.html).
 
-[Related multi-region MST exercise (separate study notes)](multi-region-mst-notes.md) · [Return to enterprise project](../README.md)
+[Return to enterprise project](../README.md)
