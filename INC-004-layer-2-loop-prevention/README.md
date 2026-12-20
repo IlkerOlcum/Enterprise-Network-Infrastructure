@@ -53,13 +53,26 @@ interface GigabitEthernet0/1
  switchport trunk native vlan 999
 ```
 
-Configuration verification output is not yet attached.
+#### SW6 trunk misconfiguration — observed and corrected
+
+Initial `show interfaces trunk` output showed only Gi0/1 as trunking, in dynamic auto mode with negotiated 802.1Q encapsulation, native VLAN 999 and allowed VLANs 1–4094. Gi0/0 was absent from the trunk table. The output did not match the design requirement for two static trunks restricted to VLANs 51–150.
+
+Configured both SW6 uplink interfaces as static trunks with explicit dot1q encapsulation, restricted allowed VLANs and native VLAN 999. DTP disablement was included in the corrective configuration instructions; its actual operational state requires a separate check.
+
+The follow-up `show interfaces trunk` output confirmed the following (transcribed from the lab screenshots):
+
+| Interface | Mode before → after | Status before → after | Allowed VLANs before → after | Native VLAN after |
+| --- | --- | --- | --- | --- |
+| Gi0/0 | Not listed → on | Not listed → trunking | Not listed → 51–150 | 999 |
+| Gi0/1 | auto → on | trunking → trunking | 1–4094 → 51–150 | 999 |
+
+**Observed result:** Both SW6 uplinks now appear as static 802.1Q trunks carrying only the intended service VLANs. End-to-end VLAN reachability, DTP state and MST convergence are not yet verified.
 
 ## Validation plan
 
 | Test | Evidence required | Result |
 | --- | --- | --- |
-| Static trunk and required VLANs | `show interfaces trunk` | Pending |
+| Static trunk and required VLANs | `show interfaces trunk` | SW6 verified; remaining switches pending |
 | MST region and instance mappings | `show spanning-tree mst configuration` | Pending |
 | CIST and MSTI root elections | `show spanning-tree mst` | Pending |
 | Boundary and redundant port roles | `show spanning-tree mst` and interface details | Pending |
